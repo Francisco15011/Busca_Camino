@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Pathfinding Visualizer</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+
+<style>
+
+/* CONTENEDOR GENERAL */
+
+body{
+
+    margin:0;
+    font-family: Arial;
+    background:#f4f4f4;
+}
+
+#contenedor{
+
+    display:flex;
+    flex-direction:row;
+    height:100vh;
+}
+
+
+/* PANEL IZQUIERDO */
+
+#panel-izq{
+
+    width:300px;
+    background:white;
+    padding:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+
+/* CENTRAR EL PANEL  */
+
+#panel-centro{
+
+    flex-grow:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+/* EL PANALEN DONDE VAN LAS LEYENDAS  */
+
+#panel-der{
+
+    width:220px;
+    background:white;
+    padding:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+
+/* TITULOS */
+
+h1{
+
+    text-align:center;
+    color:#6d66cc;
+}
+
+h3{
+
+    color:#7566cc;
+}
+
+
+/* BOTONES */
+
+button{
+
+    width:100%;
+    padding:12px;
+    margin:5px 0;
+    border:none;
+    border-radius:20px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.bfs{ background:blue; }
+.dfs{ background:red; color:black;}
+.dijkstra{ background:darkblue; color:blanchedalmond;}
+.astar{ background:yellowgreen; }
+.iniciar{ background:greenyellow; color:black;}
+.limpiar{ background:#dddddd; }
+
+
+/* LEYENDA */
+
+.leyenda-item{
+
+    display:flex;
+    align-items:center;
+    margin:10px 0;
+}
+
+.color-box{
+
+    width:20px;
+    height:20px;
+    margin-right:10px;
+    border:1px solid black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div id="contenedor">
+
+
+    <!-- BOTENES DEL LADO DERECHO  -->
+
+    <div id="panel-izq">
+
+        <h1>BUSCANDO A NEMO </h1>
+        <h3>BELTRAN OJEDA</h3>
+
+        <h3>METODOS DE BUSQUEDA </h3>
+
+        <button class="astar" onclick="seleccionarAlgoritmo('ASTAR')">
+            A* (INFORMADA)
+        </button>
+
+        <button class="bfs" onclick="seleccionarAlgoritmo('BFS')">
+            BFS (ANCHURA)
+        </button>
+
+        <button class="dfs" onclick="seleccionarAlgoritmo('DFS')">
+            DFS (PROFUNDIDAD)
+        </button>
+
+        <button class="dijkstra" onclick="seleccionarAlgoritmo('DIJKSTRA')">
+            Dijkstra(COSTOS)
+        </button>
+        <h3>-----------------------------------------------</h3>
+        <h3>TIPO DE TERRENO</h3>
+
+<button onclick="seleccionarTerreno('pared')">
+Pared
+</button>
+
+<button onclick="seleccionarTerreno('arena')">
+Arena (Costo 5)
+</button>
+
+<button onclick="seleccionarTerreno('pantano')">
+Pantano (Costo 10)
+</button>
+
+ <h3>-----------------------------------------------</h3>
+        <button class="iniciar" onclick="iniciarBusqueda()">
+            Iniciar Busqueda
+        </button>
+
+        <button class="limpiar" onclick="reiniciar()">
+            Reiniciar Todo
+        </button>
+
+    </div>
+
+
+
+    <!-- PONER LA TABALA DE BUSQUEDA EN EL CENTRO -->
+
+    <div id="panel-centro"></div>
+
+
+
+    <!-- LEYENDA LOS COLORES ASIGNADOS  -->
+
+    <div id="panel-der">
+
+        <h3>LEYENDA</h3>
+
+        <div class="leyenda-item">
+            <div class="color-box" style="background:blue;"></div>
+            Inicio
+        </div>
+
+        <div class="leyenda-item">
+            <div class="color-box" style="background:purple;"></div>
+            Fin
+        </div>
+
+        <div class="leyenda-item">
+            <div class="color-box" style="background:black;"></div>
+            Pared
+        </div>
+
+        <div class="leyenda-item">
+            <div class="color-box" style="background:green;"></div>
+            Abierto
+        </div>
+
+        <div class="leyenda-item">
+            <div class="color-box" style="background:red;"></div>
+            Cerrado
+        </div>
+
+        <div class="leyenda-item">
+            <div class="color-box" style="background:yellow;"></div>
+            Camino
+        </div>
+        <div class="leyenda-item">
+             <div class="color-box" style="background:orange;"></div>
+              Arena (Costo 5)
+</div>
+
+<div class="leyenda-item">
+<div class="color-box" style="background:brown;"></div>
+Pantano (Costo 10)
+</div>
+
+        
+
+    </div>
+
+
+</div>
+
+
+<script src="node.js"></script>
+<script src="sketch.js"></script>
+
+
+</body>
+</html>

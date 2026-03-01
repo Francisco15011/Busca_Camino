@@ -1,0 +1,92 @@
+Beltrán Ojeda Francisco Antonio 
+
+Proyecto académico – Inteligencia Artificial
+este programa funciona con p5
+descarge la extencion de live server 
+
+click derecho en el partado de   --------->index.htl<--------- 
+open live server (abrira en el navegador)
+
+
+Este programa permite visualizar cómo funcionan los algoritmos:
+
+BFS
+
+No usa costos
+Encuentra el camino más corto en pasos
+-------------------------------------
+DFS
+
+Explora profundamente
+No garantiza el mejor camino
+-------------------------------------
+Dijkstra
+
+Usa costos reales
+Encuentra el camino más barato
+--------------------------------------------
+A*
+
+Usa costos + heurística
+Es el más eficiente 
+----------------------------------------
+sobre una cuadrícula interactiva.
+pero primero deveras poner en la cudracula 
+-----------------------------------------------
+Azul = Inicio
+
+Morado = Fin
+y darle iniciar para ejecutarlo 
+
+El algoritmo terminará cuando:
+
+encuentre el destino o
+no exista camino
+
+El camino óptimo se mostrará en amarillo.
+
+para volver a poner el inicio y fin 
+renicia que esta abajo del inicira 
+
+
+
+
+
+El sistema:
+Selecciona el mejor nodo (según algoritmo)
+Lo mueve de abiertos a cerrados
+Evalúa sus vecinos
+Calcula costos
+Guarda el padre
+Repite
+
+El algoritmo comenzará a buscar el camino.
+
+Verás:
+
+ Verde → nodos abiertos
+
+ Rojo → nodos cerrados
+
+ Amarillo → camino final
+
+El sistema funciona como un simulador de búsqueda donde:
+BFS explora por niveles
+DFS explora en profundidad
+Dijkstra optimiza por costo
+A* optimiza por costo y heurística
+
+Se puede observar visualmente cómo:
+A* y Dijkstra rodean terrenos costosos
+
+BFS y DFS no consideran costos
+Esto permite comparar eficiencia y comportamiento de cada algoritmo.
+
+| Color    | correspondiente |
+| -------- | ------------    |
+| Azul     | Inicio          |
+| Morado   | Fin             |
+| Verde    | Abierto         |
+| Rojo     | Cerrado         |
+| Amarillo | Camino final    |
+| Blanco   | Nodo normal     |

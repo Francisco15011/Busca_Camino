@@ -1,0 +1,43 @@
+/* CONTENEDOR GENERAL */
+
+#contenedor{
+
+    display:flex;
+    flex-direction:row;
+}
+
+
+/* PANEL IZQUIERDO */
+
+#panel{
+
+    width:300px;
+}
+
+
+/* GRID CENTRO */
+
+#panel-centro{
+
+    flex-grow:1;
+    padding:10px;
+}
+
+
+/* MOVER SOLO LA LEYENDA A LA DERECHA */
+
+#panel .leyenda-item,
+#panel h3:nth-of-type(3){
+
+    position:relative;
+}
+
+
+/* CONTENEDOR DE LEYENDA */
+
+#leyenda{
+
+    position:absolute;
+    right:0;
+    top:0;
+}
